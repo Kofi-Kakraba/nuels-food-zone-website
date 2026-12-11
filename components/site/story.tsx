@@ -14,18 +14,18 @@ export function Story() {
         <div className="relative order-2 lg:order-1">
           <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem]">
             <Image
-              src="/images/story/counter.webp"
-              alt="The counter at night, lamps lit over the bar"
+              src="/images/story/nuel-chef-portrait-3.webp"
+              alt="Chef Nuel Appoh in his white Nuel&apos;s Foodzone chef jacket"
               fill
               sizes="(min-width: 1024px) 45vw, 92vw"
-              className="object-cover"
+              className="object-cover object-top"
             />
           </div>
           <div className="absolute -right-2 -bottom-8 w-[46%] overflow-hidden rounded-[1.5rem] ring-8 ring-moss sm:-right-6">
             <div className="relative aspect-[3/4]">
               <Image
-                src="/images/story/dining-room.webp"
-                alt="Hanging plants over the dining tables"
+                src="/images/story/nuel-food-zone-owner-portrait.webp"
+                alt="Nuel smiling in the Nuel&apos;s Foodzone diner"
                 fill
                 sizes="(min-width: 1024px) 20vw, 44vw"
                 className="object-cover"
@@ -44,6 +44,21 @@ export function Story() {
               <p key={i}>{p}</p>
             ))}
           </div>
+          <dl className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-moss-ink/15 pt-8">
+            {[
+              ["2015", "founded in Takoradi"],
+              ["2", "cities, Accra and Takoradi"],
+              ["24h", "notice on every order"],
+            ].map(([n, label]) => (
+              <div key={label}>
+                <dt className="sr-only">{label}</dt>
+                <dd>
+                  <span className="block font-display text-5xl leading-none">{n}</span>
+                  <span className="mt-2 block text-sm text-moss-ink/65">{label}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </section>
