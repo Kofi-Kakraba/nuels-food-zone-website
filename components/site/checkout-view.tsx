@@ -268,7 +268,7 @@ export function CheckoutView() {
             <Link
               href="/"
               onClick={() => sessionStorage.removeItem(CONFIRM_KEY)}
-              className="inline-flex h-12 items-center rounded-full bg-ink px-6 text-[0.9375rem] font-medium text-paper"
+              className="inline-flex h-12 items-center rounded-full bg-brand px-6 text-[0.9375rem] font-medium text-paper"
             >
               Back to the menu
             </Link>
@@ -289,7 +289,7 @@ export function CheckoutView() {
       <div className="mx-auto max-w-xl px-4 pt-36 pb-32 text-center">
         <p className="font-display text-4xl">Your order is empty</p>
         <p className="mt-3 text-ink-soft">Pick a few plates and come back here to check out.</p>
-        <Link href="/#menu" className="mt-8 inline-flex h-12 items-center rounded-full bg-ink px-6 font-medium text-paper">
+        <Link href="/#menu" className="mt-8 inline-flex h-12 items-center rounded-full bg-brand px-6 font-medium text-paper">
           Browse the menu
         </Link>
       </div>
@@ -541,7 +541,7 @@ export function CheckoutView() {
             <button
               type="submit"
               disabled={blocked}
-              className="mt-5 hidden h-13 w-full items-center justify-center gap-2 rounded-full bg-ink text-[0.9375rem] font-medium text-paper transition hover:bg-ink/85 disabled:opacity-40 lg:flex"
+              className="mt-5 hidden h-13 w-full items-center justify-center gap-2 rounded-full bg-brand text-[0.9375rem] font-medium text-paper transition hover:bg-brand/85 disabled:opacity-40 lg:flex"
             >
               {pending ? <Loader2 className="size-4 animate-spin" /> : null}
               {mode === "demo" ? "Place demo order" : "Place order"} · {fmt(total)}
@@ -554,7 +554,7 @@ export function CheckoutView() {
           <button
             type="submit"
             disabled={blocked}
-            className="flex h-13 w-full items-center justify-center gap-2 rounded-full bg-ink text-[0.9375rem] font-medium text-paper disabled:opacity-40"
+            className="flex h-13 w-full items-center justify-center gap-2 rounded-full bg-brand text-[0.9375rem] font-medium text-paper disabled:opacity-40"
           >
             {pending ? <Loader2 className="size-4 animate-spin" /> : null}
             {mode === "demo" ? "Place demo order" : "Place order"} · {fmt(total)}

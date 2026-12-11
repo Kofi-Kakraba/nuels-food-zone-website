@@ -44,7 +44,7 @@ export function CartSheet() {
               <Link
                 href="/#menu"
                 onClick={() => cart.setOpen(false)}
-                className="mt-6 inline-flex h-11 items-center rounded-full bg-ink px-5 text-sm font-medium text-paper"
+                className="mt-6 inline-flex h-11 items-center rounded-full bg-brand px-5 text-sm font-medium text-paper"
               >
                 Browse the menu
               </Link>
@@ -137,7 +137,7 @@ export function CartSheet() {
                 onClick={() => cart.setOpen(false)}
                 aria-disabled={cart.hasProblems || cart.count === 0 || !settings.orderingEnabled}
                 className={cn(
-                  "mt-4 flex h-13 w-full items-center justify-center rounded-full bg-ink text-[0.9375rem] font-medium text-paper transition hover:bg-ink/85",
+                  "mt-4 flex h-13 w-full items-center justify-center rounded-full bg-brand text-[0.9375rem] font-medium text-paper transition hover:bg-brand/85",
                   (cart.hasProblems || cart.count === 0 || !settings.orderingEnabled) && "pointer-events-none opacity-40",
                 )}
               >

@@ -27,14 +27,14 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       title,
       description: settings.description,
-      images: [{ url: "/images/dishes/ember-ribeye.webp", width: 1000, height: 1000 }],
+      images: [{ url: "/images/dishes/Nuels-catering-basket.jpg", width: 1548, height: 1161 }],
       type: "website",
     },
   }
 }
 
 export const viewport: Viewport = {
-  themeColor: "#f1ebe0",
+  themeColor: "#ffffff",
   width: "device-width",
   initialScale: 1,
 }

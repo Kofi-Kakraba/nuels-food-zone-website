@@ -113,7 +113,7 @@ function DishDialogBody({ dish, onDone }: { dish: Dish; onDone: () => void }) {
                     add(dish, qty)
                     onDone()
                   }}
-                  className="tabular inline-flex h-12 flex-1 items-center justify-between gap-3 rounded-full bg-ink px-6 text-[0.9375rem] font-medium text-paper transition hover:bg-ink/85"
+                  className="tabular inline-flex h-12 flex-1 items-center justify-between gap-3 rounded-full bg-brand px-6 text-[0.9375rem] font-medium text-paper transition hover:bg-brand/85"
                 >
                   <span>Add to order</span>
                   <span>{fmt(dish.priceCents * qty)}</span>

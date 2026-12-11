@@ -34,7 +34,7 @@ export function Visit() {
                 href={settings.mapUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-6 inline-flex h-11 items-center gap-2 rounded-full bg-ink px-5 text-sm font-medium text-paper"
+                className="mt-6 inline-flex h-11 items-center gap-2 rounded-full bg-brand px-5 text-sm font-medium text-paper"
               >
                 Open in Maps
                 <ArrowUpRight className="size-4" />
@@ -79,7 +79,7 @@ export function Visit() {
                   >
                     <dt className="flex items-center gap-2">
                       {DAY_LABELS[day]}
-                      {isToday ? <span className="rounded-full bg-ink px-2 py-0.5 text-[0.625rem] tracking-wider text-paper uppercase">Today</span> : null}
+                      {isToday ? <span className="rounded-full bg-brand px-2 py-0.5 text-[0.625rem] tracking-wider text-paper uppercase">Today</span> : null}
                     </dt>
                     <dd className="tabular text-ink-soft">{h.closed ? "Closed" : `${h.open} – ${h.close}`}</dd>
                   </div>

@@ -91,7 +91,7 @@ export function SiteHeader() {
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="relative inline-flex h-11 items-center gap-2 rounded-full bg-ink pr-4 pl-3.5 text-[0.9375rem] font-medium text-paper transition hover:bg-ink/85"
+            className="relative inline-flex h-11 items-center gap-2 rounded-full bg-brand pr-4 pl-3.5 text-[0.9375rem] font-medium text-paper transition hover:bg-brand/85"
             aria-label={`Your order, ${count} ${count === 1 ? "item" : "items"}`}
           >
             <ShoppingBag className="size-[1.1rem]" />

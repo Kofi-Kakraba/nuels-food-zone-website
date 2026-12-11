@@ -7,8 +7,9 @@
 @custom-variant scrolly (@media (min-width: 1024px) and (min-height: 620px) and (prefers-reduced-motion: no-preference));
 
 /*
- * Sorrel visual system
- * Warm bone paper, ink type, one ember accent. Dish photography supplies the
+ * Nuel's Foodzone visual system
+ * White pages, ink type, brand red (#D90304) as the accent and brand green
+ * (#005A00) for the dark sections. Dish photography supplies the rest of the
  * colour; the interface stays quiet around it.
  */
 
@@ -64,14 +65,14 @@
 }
 
 :root {
-  --bone: #f1ebe0;
-  --paper: #faf7f1;
+  --bone: #ffffff;
+  --paper: #fffaf6;
   --ink: #1d1c19;
   --ink-soft: #5d584f;
   --line: rgb(29 28 25 / 0.12);
-  --brand: #c4532d;
-  --moss: #26352a;
-  --moss-ink: #e9e4d6;
+  --brand: #d90304;
+  --moss: #005a00;
+  --moss-ink: #f4f8ef;
 
   --background: var(--bone);
   --foreground: var(--ink);
@@ -79,13 +80,13 @@
   --card-foreground: var(--ink);
   --popover: var(--paper);
   --popover-foreground: var(--ink);
-  --primary: var(--ink);
-  --primary-foreground: #faf7f1;
-  --secondary: #e7dfd1;
+  --primary: var(--brand);
+  --primary-foreground: #ffffff;
+  --secondary: #f6eee8;
   --secondary-foreground: var(--ink);
-  --muted: #e9e2d5;
+  --muted: #f4ece6;
   --muted-foreground: var(--ink-soft);
-  --accent: #e7dfd1;
+  --accent: #f6eee8;
   --accent-foreground: var(--ink);
   --destructive: #b3321f;
   --border: rgb(29 28 25 / 0.14);

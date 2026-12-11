@@ -35,7 +35,7 @@ export function Hero() {
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <a
               href="#menu"
-              className="inline-flex h-12 items-center gap-2 rounded-full bg-ink px-6 text-[0.9375rem] font-medium text-paper transition hover:bg-ink/85"
+              className="inline-flex h-12 items-center gap-2 rounded-full bg-brand px-6 text-[0.9375rem] font-medium text-paper transition hover:bg-brand/85"
             >
               {settings.orderingEnabled ? "Start an order" : "See the menu"}
               <ArrowUpRight className="size-4" />
