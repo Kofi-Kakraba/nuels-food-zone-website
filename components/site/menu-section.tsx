@@ -185,7 +185,11 @@ function MenuRow({ dish }: { dish: Dish }) {
   const { add, lines } = useCart()
   const { openDish } = useDishDialog()
   const inCart = lines.find((l) => l.dishId === dish.id)?.quantity ?? 0
-  const canOrder = dish.available && settings.orderingEnabled
+  const onRequest = dish.priceCents === 0
+  const canOrder = dish.available && settings.orderingEnabled && !onRequest
+  const quoteUrl = `https://wa.me/${settings.phone.replace(/\D/g, "")}?text=${encodeURIComponent(
+    `Hello ${settings.name}, I would like a quote for ${dish.name}.`,
+  )}`
 
   return (
     <li className="relative flex gap-4 border-b border-line py-5 last:border-b-0 sm:gap-5 xl:[&:nth-last-child(2):nth-child(odd)]:border-b-0">
@@ -199,18 +203,18 @@ function MenuRow({ dish }: { dish: Dish }) {
           src={dish.imageUrl}
           alt=""
           sizes="96px"
-          className={cn("w-[4.75rem] shrink-0 sm:w-24", !dish.available && "opacity-50 grayscale")}
+          className={cn("w-[4.75rem] shrink-0 sm:w-24", !dish.available && !onRequest && "opacity-50 grayscale")}
         />
         <span className="min-w-0 flex-1 pt-1">
           <span className="flex items-baseline gap-3">
             <span className="font-display text-xl leading-tight text-ink">{dish.name}</span>
             <span className="tabular ml-auto shrink-0 text-[0.9375rem] font-medium text-ink">
-              {formatPrice(dish.priceCents, settings.currency, settings.locale)}
+              {onRequest ? "Price on request" : formatPrice(dish.priceCents, settings.currency, settings.locale)}
             </span>
           </span>
           <span className="mt-1 line-clamp-2 block text-[0.9375rem] leading-snug text-ink-soft">{dish.tagline || dish.description}</span>
           <span className="mt-2 flex flex-wrap items-center gap-1.5">
-            {!dish.available ? (
+            {!dish.available && !onRequest ? (
               <span className="rounded-full bg-brand/10 px-2 py-0.5 text-xs font-semibold text-brand">Sold out</span>
             ) : null}
             {dish.dietary.map((t) => (
@@ -225,7 +229,16 @@ function MenuRow({ dish }: { dish: Dish }) {
           </span>
         </span>
       </button>
-      {canOrder ? (
+      {onRequest ? (
+        <a
+          href={quoteUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="relative mt-1 shrink-0 self-start rounded-full bg-brand px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand/85"
+        >
+          Get a quote
+        </a>
+      ) : canOrder ? (
         <button
           type="button"
           onClick={() => add(dish)}
