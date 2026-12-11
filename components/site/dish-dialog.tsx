@@ -34,7 +34,11 @@ function DishDialogBody({ dish, onDone }: { dish: Dish; onDone: () => void }) {
   const { add } = useCart()
   const [qty, setQty] = useState(1)
   const category = categories.find((c) => c.id === dish.categoryId)
-  const canOrder = dish.available && settings.orderingEnabled
+  const onRequest = dish.priceCents === 0
+  const canOrder = dish.available && settings.orderingEnabled && !onRequest
+  const quoteUrl = `https://wa.me/${settings.phone.replace(/\D/g, "")}?text=${encodeURIComponent(
+    `Hello ${settings.name}, I would like a quote for ${dish.name}.`,
+  )}`
   const fmt = (c: number) => formatPrice(c, settings.currency, settings.locale)
 
   return (
@@ -50,7 +54,7 @@ function DishDialogBody({ dish, onDone }: { dish: Dish; onDone: () => void }) {
           <DialogTitle className="mt-2 font-display text-[2.1rem] leading-[1.02] font-[420] tracking-[-0.015em] text-ink">
             {dish.name}
           </DialogTitle>
-          <p className="tabular mt-2 text-lg font-medium text-ink">{fmt(dish.priceCents)}</p>
+          <p className="tabular mt-2 text-lg font-medium text-ink">{onRequest ? "Price on request" : fmt(dish.priceCents)}</p>
           <DialogDescription className="mt-4 text-[0.9875rem] leading-relaxed text-ink-soft">
             {dish.description || dish.tagline}
           </DialogDescription>
@@ -72,6 +76,7 @@ function DishDialogBody({ dish, onDone }: { dish: Dish; onDone: () => void }) {
             </div>
           ) : null}
 
+          {onRequest ? null : (
           <div className="mt-5">
             <h3 className="eyebrow text-ink-soft">Allergens</h3>
             <p className="mt-2 text-[0.9375rem] text-ink">
@@ -80,9 +85,19 @@ function DishDialogBody({ dish, onDone }: { dish: Dish; onDone: () => void }) {
                 : "None of the 14 major allergens"}
             </p>
           </div>
+          )}
 
           <div className="mt-8 flex items-center gap-3 border-t border-line pt-6 md:mt-auto">
-            {canOrder ? (
+            {onRequest ? (
+              <a
+                href={quoteUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-12 flex-1 items-center justify-center rounded-full bg-brand px-6 text-[0.9375rem] font-medium text-paper transition hover:bg-brand/85"
+              >
+                Get a quote on WhatsApp
+              </a>
+            ) : canOrder ? (
               <>
                 <div className="flex h-12 items-center rounded-full ring-1 ring-ink/20">
                   <button
