@@ -44,21 +44,6 @@ export function Story() {
               <p key={i}>{p}</p>
             ))}
           </div>
-          <dl className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-moss-ink/15 pt-8">
-            {[
-              ["3", "boats we buy from"],
-              ["1", "page of menu"],
-              ["0", "freezers"],
-            ].map(([n, label]) => (
-              <div key={label}>
-                <dt className="sr-only">{label}</dt>
-                <dd>
-                  <span className="block font-display text-5xl leading-none">{n}</span>
-                  <span className="mt-2 block text-sm text-moss-ink/65">{label}</span>
-                </dd>
-              </div>
-            ))}
-          </dl>
         </div>
       </div>
     </section>
