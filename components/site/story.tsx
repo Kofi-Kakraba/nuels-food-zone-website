@@ -44,7 +44,7 @@ export function Story() {
               <p key={i}>{p}</p>
             ))}
           </div>
-          <dl className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-moss-ink/15 pt-8">
+          <dl className="mt-12 grid max-w-lg grid-cols-3 gap-4 border-t border-moss-ink/15 pt-8 sm:gap-6">
             {[
               ["2015", "founded in Takoradi"],
               ["2", "cities, Accra and Takoradi"],
@@ -53,7 +53,7 @@ export function Story() {
               <div key={label}>
                 <dt className="sr-only">{label}</dt>
                 <dd>
-                  <span className="block font-display text-5xl leading-none">{n}</span>
+                  <span className="block font-display text-3xl leading-none sm:text-5xl">{n}</span>
                   <span className="mt-2 block text-sm text-moss-ink/65">{label}</span>
                 </dd>
               </div>
