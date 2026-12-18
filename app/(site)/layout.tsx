@@ -4,6 +4,7 @@ import { StoreProvider } from "@/components/providers/store-provider"
 import { CartProvider } from "@/components/providers/cart-provider"
 import { DishDialogProvider } from "@/components/providers/dish-dialog-provider"
 import { SiteHeader } from "@/components/site/site-header"
+import { LogoIntro } from "@/components/site/logo-intro"
 import { SiteFooter } from "@/components/site/site-footer"
 import { CartSheet } from "@/components/site/cart-sheet"
 import { BrandStyle } from "@/components/site/site-chrome"
@@ -15,6 +16,10 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
       <CartProvider>
         <DishDialogProvider>
           <BrandStyle />
+          <LogoIntro />
+          <noscript>
+            <style>{`[data-logo-intro] { display: none !important; }`}</style>
+          </noscript>
           <a
             href="#main"
             className="sr-only z-50 rounded-full bg-ink px-4 py-2 text-paper focus:not-sr-only focus:fixed focus:top-3 focus:left-3"

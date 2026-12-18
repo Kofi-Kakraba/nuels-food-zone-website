@@ -216,7 +216,7 @@ export function CheckoutView() {
   if (shown) {
     const c = shown
     return (
-      <div className="mx-auto max-w-2xl px-4 pt-28 pb-24 sm:px-8">
+      <div className="mx-auto max-w-2xl px-4 pt-28 pb-24 sm:px-8 md:pt-36">
         <div className="rounded-[2rem] bg-paper p-6 ring-1 ring-ink/5 sm:p-10">
           <div className={cn("grid size-14 place-items-center rounded-full", c.demo ? "bg-ink/8 text-ink" : "bg-[#3f8f4e] text-white")}>
             {c.demo ? <Info className="size-6" /> : <Check className="size-6" />}
@@ -286,7 +286,7 @@ export function CheckoutView() {
   /* ---------------------------------------------------------------- empty */
   if (cart.ready && validLines.length === 0 && !cart.hasProblems) {
     return (
-      <div className="mx-auto max-w-xl px-4 pt-36 pb-32 text-center">
+      <div className="mx-auto max-w-xl px-4 pt-36 pb-32 text-center md:pt-40">
         <p className="font-display text-4xl">Your order is empty</p>
         <p className="mt-3 text-ink-soft">Pick a few plates and come back here to check out.</p>
         <Link href="/#menu" className="mt-8 inline-flex h-12 items-center rounded-full bg-brand px-6 font-medium text-paper">
@@ -300,7 +300,7 @@ export function CheckoutView() {
 
   /* ----------------------------------------------------------------- form */
   return (
-    <div className="mx-auto max-w-[1200px] px-4 pt-24 pb-36 sm:px-8 lg:pb-24">
+    <div className="mx-auto max-w-[1200px] px-4 pt-24 pb-36 sm:px-8 md:pt-32 lg:pb-24">
       <Link href="/#menu" className="inline-flex items-center gap-2 text-sm font-medium text-ink-soft hover:text-ink">
         <ArrowLeft className="size-4" />
         Keep browsing

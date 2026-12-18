@@ -14,7 +14,7 @@ export function Visit() {
   const fmt = (c: number) => formatPrice(c, settings.currency, settings.locale)
 
   return (
-    <section id="visit" className="scroll-mt-16 bg-bone">
+    <section id="visit" className="bg-bone">
       <div className="mx-auto max-w-[1440px] px-4 py-20 sm:px-8 md:py-28 lg:px-12">
         <p className="eyebrow text-ink-soft">Visit & contact</p>
         <h2 className="mt-3 max-w-3xl font-display text-[clamp(2.4rem,6vw,4.25rem)] leading-[0.98] tracking-[-0.02em]">
