@@ -29,6 +29,26 @@ The mode switches automatically when the Supabase environment variables are pres
 
 ---
 
+## Building a site for another restaurant
+
+The layout, ordering and dashboard are shared; each restaurant supplies its
+identity, colours, photos and menu. Start a new site with:
+
+```bash
+npm run new-restaurant -- --name "Harbour Kitchen"
+```
+
+The script copies this repository into a new folder, writes its
+`restaurant.config.ts`, clears the sample menu and removes the previous
+restaurant's photos. Everything a new site needs to change lives in
+`restaurant.config.ts`, `lib/seed.ts` and `public/images/`.
+
+See [docs/TEMPLATE.md](docs/TEMPLATE.md) for the full checklist, the
+per-restaurant settings, and how to deploy each site with its own Supabase
+project.
+
+---
+
 ## The Profit Studio workflow
 
 1. **Get the starter**: copy this repository to your own GitHub account.

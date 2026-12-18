@@ -68,7 +68,7 @@ export function MenuSection() {
   }, [active])
 
   return (
-    <section id="menu" className="relative scroll-mt-16 bg-paper pt-20 pb-24 md:pt-28">
+    <section id="menu" className="relative bg-paper pt-20 pb-24 md:pt-28">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
@@ -86,7 +86,7 @@ export function MenuSection() {
       </div>
 
       {/* Sticky category + filter bar */}
-      <div className="sticky top-16 z-30 mt-10 border-y border-line bg-paper/95 backdrop-blur">
+      <div className="sticky top-24 z-30 mt-10 border-y border-line bg-paper/95 backdrop-blur md:top-32">
         <div className="mx-auto flex max-w-[1440px] items-center gap-4 px-4 sm:px-8 lg:px-12">
           <div ref={tabsRef} className="no-scrollbar -mx-1 flex min-w-0 flex-1 gap-1 overflow-x-auto px-1 py-2.5">
             {groups.map((g) => (
@@ -156,10 +156,10 @@ export function MenuSection() {
           <div
             key={g.id}
             id={`cat-${g.id}`}
-            className="grid scroll-mt-[4.5rem] gap-x-12 md:scroll-mt-12 border-b border-line py-12 last:border-b-0 md:py-16 lg:grid-cols-[15rem_minmax(0,1fr)]"
+            className="grid scroll-mt-[4.5rem] gap-x-12 md:scroll-mt-16 border-b border-line py-12 last:border-b-0 md:py-16 lg:grid-cols-[15rem_minmax(0,1fr)]"
           >
             <div className="mb-6 lg:mb-0">
-              <div className="lg:sticky lg:top-40">
+              <div className="lg:sticky lg:top-52">
                 <h3 className="font-display text-3xl tracking-[-0.01em]">{g.name}</h3>
                 {g.note ? <p className="mt-1 text-sm text-ink-soft">{g.note}</p> : null}
               </div>

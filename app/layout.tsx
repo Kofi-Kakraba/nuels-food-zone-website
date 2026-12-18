@@ -1,21 +1,10 @@
 import type { Metadata, Viewport } from "next"
-import { Fraunces, Instrument_Sans } from "next/font/google"
 import { Toaster } from "sonner"
 import { getStorefrontData } from "@/lib/data/storefront"
+import { FONT_PAIRS } from "@/lib/fonts"
+import { themeStyle } from "@/lib/restaurant-config"
+import { restaurant } from "@/restaurant.config"
 import "./globals.css"
-
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin"],
-  axes: ["SOFT", "WONK", "opsz"],
-  display: "swap",
-})
-
-const instrument = Instrument_Sans({
-  variable: "--font-body",
-  subsets: ["latin"],
-  display: "swap",
-})
 
 export async function generateMetadata(): Promise<Metadata> {
   const { settings } = await getStorefrontData()
@@ -27,8 +16,18 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       title,
       description: settings.description,
-      images: [{ url: "/images/dishes/Nuels-catering-basket.jpg", width: 1548, height: 1161 }],
       type: "website",
+      ...(restaurant.images.og
+        ? {
+            images: [
+              {
+                url: restaurant.images.og.url,
+                width: restaurant.images.og.width,
+                height: restaurant.images.og.height,
+              },
+            ],
+          }
+        : {}),
     },
   }
 }
@@ -40,8 +39,13 @@ export const viewport: Viewport = {
 }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  const fonts = FONT_PAIRS[restaurant.fonts]
   return (
-    <html lang="en" className={`${fraunces.variable} ${instrument.variable} antialiased`}>
+    <html
+      lang={restaurant.settings.locale}
+      className={`${fonts.display.variable} ${fonts.body.variable} antialiased`}
+      style={themeStyle(restaurant)}
+    >
       <body className="min-h-svh">
         {children}
         <Toaster
